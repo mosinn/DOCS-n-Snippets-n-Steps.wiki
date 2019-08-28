@@ -52,7 +52,7 @@ The JARs must be placed in the local repository in the correct place in order fo
 * CERTS or cacerts file, so we can use keytool or overwrite
 
 # POM basics
-* `<project>` contains 5 Elements: GAV MP `<groupId><artifactId><version><model><packaging>`
+* `<project>` contains 5 Elements: GAV MP `<groupId><artifactId><version 1.0-SNAPSHOT convention><modelVersion 4.0.0 mostly><packaging>`
 * Eg:
 
 `<project>`
@@ -63,7 +63,7 @@ The JARs must be placed in the local repository in the correct place in order fo
 
 `<version>1.0.0-SNAPSHOT</version>`
 
-`<model></model>`
+`<modelVersion>4.0.0</modelVersion>`
 
 `<packaging>jar</packaging>`
 
