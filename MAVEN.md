@@ -23,6 +23,6 @@
 
 # LOCAL repo folder is where ?
 * check or update %M2_HOME%\conf\settings.xml
-* <localRepository>C:\U\\.m2\repository</localRepository>
+`* <localRepository>C:\U\\.m2\repository</localRepository>`
 
 
