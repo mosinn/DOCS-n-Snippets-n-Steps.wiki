@@ -1,0 +1,17 @@
+# Install
+* Installation is just zip download
+* Then Make sure env var **JAVA_HOME** is set
+* Then set env var **M2_HOME** as uzip root
+* Then append path and move up, as %**M2_HOME**%\bin
+* Make sure highest/first path is %**JAVA_HOME**%\bin 
+
+# Windows
+* %M2_HOME%\conf\settings.xml , is where we can specify repo URLs to use to look for artifacts
+
+# Artifactory SSL
+* Sometimes MVN install fails with SSL path issue, so use browser Artifactory URL to download ALL certs
+* Then use keytool to import into cacerts
+* OR, as someone to directly provide the cacerts file and replace the %JAVA_HOME%\jre\lib\security\cacerts
+
+
+
