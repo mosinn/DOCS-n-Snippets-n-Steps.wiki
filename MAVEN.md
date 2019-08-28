@@ -98,9 +98,13 @@ The JARs must be placed in the local repository in the correct place in order fo
 # Dependencies in POM
 
 `<dependencies><dependency> GAV </></> is used`
-* G tells website hostname, read backwards
-* A tells url path of a specific application/tool
-* V tells which version to refer and deep link download
+* G tells website repo hostname /CHANGED POSTfix path in same format to give uniqueness but dots replaced by / in browser
+* A tells AS-IS /url-path further, of a specific application/tool
+* V tells AS-IS which version as /<version> to specify further deep link 
+* P is used to append A+V+AS-IS-P to /V eg .jar, to provide deep link download url
+* ie AVP is actual artifact NAME
+* eg for above maven complier plugin deep link url which maven will generate is :
+* https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.8.1/maven-compiler-plugin-3.8.1.jar
 
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
