@@ -115,5 +115,8 @@ The JARs must be placed in the local repository in the correct place in order fo
 * eg for above maven complier plugin deep link url which maven will generate is :
 * https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.8.1/maven-compiler-plugin-3.8.1.jar
 
+# SNAPSHOT means  ?
+* It is special convention in version tag, and lets use LATEST code for version perfix eg 1.0.SNAPSHOT could download 1.0.99 when mvn compile is run
+
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
