@@ -25,4 +25,16 @@
 * check or update %M2_HOME%\conf\settings.xml
 `* <localRepository>C:\U\\.m2\repository</localRepository>`
 
+# Install downloaded jar
+The JARs must be placed in the local repository in the correct place in order for it to be correctly picked up by Apache Maven:-
+### To install a JAR in the local repository use the following command:
+`mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> \
+    -DartifactId=<artifact-id> -Dversion=<version> -Dpackaging=<packaging>`
+
+### If there's a pom-file as well, you can install it with the following command:
+`mvn install:install-file -Dfile=<path-to-file> -DpomFile=<path-to-pomfile>`
+
+### TRY for > version 2.5 of the maven
+`mvn install:install-file -Dfile=<path-to-file>`
+
 
