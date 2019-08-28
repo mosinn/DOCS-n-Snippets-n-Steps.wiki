@@ -98,6 +98,7 @@ The JARs must be placed in the local repository in the correct place in order fo
 # Dependencies in POM
 
 `<dependencies><dependency> GAV </></> is used`
+* MAVEN_HOME\conf\settings TELLS the REPO URL, then below tells deep link path:-
 * G tells website repo hostname /CHANGED POSTfix path in same format to give uniqueness but dots replaced by / in browser
 * A tells AS-IS /url-path further, of a specific application/tool
 * V tells AS-IS which version as /<version> to specify further deep link 
