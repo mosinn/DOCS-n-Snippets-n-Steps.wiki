@@ -117,6 +117,7 @@ The JARs must be placed in the local repository in the correct place in order fo
 
 # SNAPSHOT means  ?
 * It is special convention in version tag, and lets use LATEST code for version perfix eg 1.0.0-SNAPSHOT could download 1.0.0.99 when mvn compile is run
+* To provide sure shotness, NEVER go to PROD with -SNAPSHOT in pom. Go with say -FINAL or -RELEASE
 
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
