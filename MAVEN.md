@@ -95,5 +95,11 @@ The JARs must be placed in the local repository in the correct place in order fo
 
 `</project>`
 
+# Dependencies in POM
+* `<dependencies><dependency> GAV </></> is used'
+* G tells website hostname
+* A tells url path of a specific application/tool
+* V tells which version to refer and deep link download
+
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
