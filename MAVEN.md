@@ -17,7 +17,9 @@
 * mvn install **-U**
 
 # Debug LOG
-* mvn install **-X**
+* mvn install **-X** 
+* use >> to fix errors:
+* mvn install **-X** >> C:\U\mvndebug.txt
 
 
 
