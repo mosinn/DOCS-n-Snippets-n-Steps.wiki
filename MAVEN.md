@@ -57,15 +57,15 @@ The JARs must be placed in the local repository in the correct place in order fo
 
 `<project>`
 
-    `<groupId>com.myorg</groupId>`
+`  <groupId>com.myorg</groupId>`
 
-    `<artifactId>my-app-name</artifactId>`
+`  <artifactId>my-app-name</artifactId>`
 
-    `<version>1.0.0-SNAPSHOT</version>`
+`  <version>1.0.0-SNAPSHOT</version>`
 
-    `<modelVersion>4.0.0</modelVersion>`
+`  <modelVersion>4.0.0</modelVersion>`
 
-    `<packaging>jar</packaging>`
+`  <packaging>jar</packaging>`
 
 `</project>`
 
