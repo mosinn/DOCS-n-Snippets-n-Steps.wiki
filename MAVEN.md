@@ -13,5 +13,11 @@
 * Then use keytool to import into cacerts
 * OR, ask someone to directly provide the cacerts file and replace the %JAVA_HOME%\jre\lib\security\cacerts
 
+# Force Update, while mvn install ?
+* mvn install **-U
+
+# Debug LOG
+* mvn install **-X
+
 
 
