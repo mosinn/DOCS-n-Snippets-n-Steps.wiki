@@ -21,7 +21,15 @@
 * use >> to fix errors:
 * mvn install **-X** >> C:\U\mvndebug.txt
 
+# Goal differences
+* clean is NOT COUPLED with any other goal, so is called explicitly when needed. Rest of goals seem daisy chained
+* compile just creates classes in target dir
+* package runs compile first then runs JUNIT (not integration), then creates packaged eg .jar out of then and just puts it in target\classes dir
+* install > runs clean then compile then package, then puts the package in local repo > USER_HOME\.m2
+* deploy does install then also pushes the artifact in REMOTE ARTIFACTORY REPO. It doesn't really deploy in a server
+
 # LOCAL repo folder is where ?
+* DEFAULT location is user_home\\<hidden .m2>
 * check or update %M2_HOME%\conf\settings.xml
 `* <localRepository>C:\U\\.m2\repository</localRepository>`
 
