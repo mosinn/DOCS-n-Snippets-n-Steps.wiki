@@ -37,4 +37,8 @@ The JARs must be placed in the local repository in the correct place in order fo
 ### TRY for > version 2.5 of the maven
 `mvn install:install-file -Dfile=<path-to-file>`
 
-
+# Discover repo name to add in M2Home>conf>settings.xml, if say build fails and it gives us artifact name ?
+* Search failed artifact name in artifactory using browser , but replace : with - 
+* Eg, error in MVN saying failed ~ maven-nls-plugin:2.1.0-SNAPSHOT, can be searched in browser as maven-nls-plugin-2.1.0-SNAPSHOT
+* Then when we find the artifact using online artifactory browser, its results shows like ARTIFACT | PATH | REPOSITORY | 
+* REPO URL to put in setting.xml is `<BROWSER-URL>\| REPOSITORY |`
