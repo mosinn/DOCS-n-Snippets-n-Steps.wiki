@@ -1,7 +1,7 @@
 # Install
 * Installation is just zip download
 * Then Make sure env var **JAVA_HOME** is set
-* Then set env var **M2_HOME** as uzip root
+* Then set env var **MAVEN_HOME or M2_HOME** as uzip root
 * Then append path and move up, as %**M2_HOME**%\bin
 * Make sure highest/first path is %**JAVA_HOME**%\bin 
 
