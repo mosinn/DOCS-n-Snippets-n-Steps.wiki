@@ -70,4 +70,4 @@ The JARs must be placed in the local repository in the correct place in order fo
 `</project>`
 
 # Directory STR basic
-* ProjectRoot\src\main\java\ > com.myord.Hello.java
+* ProjectRoot\src\main\java\ > com.myorg.Hello.java
