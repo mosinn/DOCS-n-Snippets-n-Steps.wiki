@@ -43,3 +43,4 @@ The JARs must be placed in the local repository in the correct place in order fo
 * Then when we find the artifact using online artifactory browser, its results shows like ARTIFACT | PATH | REPOSITORY | 
 * REPO URL to put in setting.xml is `<BROWSER-URL>\| REPOSITORY |`
 * VERIFY minimal path edited as `<host-name>\artifactory\ |REPOSITORY|` gives chrome browser result
+* UPDATE M2_HOME>conf>settings.xml with newly discovered path OR if it fails, try download jar and local install
