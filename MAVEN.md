@@ -50,3 +50,15 @@ The JARs must be placed in the local repository in the correct place in order fo
 * Online Artifactory URL
 * ALL REPO NAMES involved, so we can add them in settings
 * CERTS or cacerts file, so we can use keytool or overwrite
+
+# POM basics
+* `<project>` contains 5 Elements: GAV MP `<groupId><artifactId><version><model><packaging>`
+Eg:
+`<project>
+<groupId>com.myorg</groupId>
+<artifactId>my-app-name</artifactId>
+<version>1.0.0-SNAPSHOT</version>
+<model></model>
+<packaging>jar</packaging>
+</project>
+`
