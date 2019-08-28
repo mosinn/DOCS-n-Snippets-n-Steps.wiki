@@ -44,3 +44,9 @@ The JARs must be placed in the local repository in the correct place in order fo
 * REPO URL to put in setting.xml is `<BROWSER-URL>\| REPOSITORY |`
 * VERIFY minimal path edited as `<host-name>\artifactory\ |REPOSITORY|` gives chrome browser result
 * UPDATE M2_HOME>conf>settings.xml with newly discovered path OR if it fails, try download jar and local install
+
+# BEST DISCOVERY preemptive resolution is ASK:-
+* Online Artifactory access
+* Online Artifactory URL
+* ALL REPO NAMES involved, so we can add them in settings
+* CERTS or cacerts file, so we can use keytool or overwrite
