@@ -52,7 +52,9 @@ The JARs must be placed in the local repository in the correct place in order fo
 * CERTS or cacerts file, so we can use keytool or overwrite
 
 # POM basics
-* `<project>` contains 5 Elements: GAV MP `<groupId><artifactId><version 1.0-SNAPSHOT convention><modelVersion 4.0.0 mostly><packaging>`
+* `<project>` contains 5 Elements: "GAV MP B-nested" `<groupId><artifactId><version 1.0-SNAPSHOT convention><modelVersion 4.0.0 mostly></packaging> <build></build>`
+* Last "build" is nested element used to specify JAVA compiler as plugins:
+* it is a list of plugin entries where each then again is having "GAV Config-nested"
 * Eg:
 
 `<project>`
@@ -66,6 +68,30 @@ The JARs must be placed in the local repository in the correct place in order fo
 `  <modelVersion>4.0.0</modelVersion>`
 
 `  <packaging>jar</packaging>`
+
+`<build>`
+
+`<plugins>`
+
+`<plugin>`
+
+`<groupId>org.apache.maven.plugins</groupId>`
+
+`<artifactId>maven-compiler-plugin</artifactId>`
+
+`<version>3.8.0</version>`
+
+`<configuration>`
+
+`<release>8</release>`
+
+`</configuration>`
+
+`</plugin>`
+
+`</plugins>`
+
+`</build>`
 
 `</project>`
 
