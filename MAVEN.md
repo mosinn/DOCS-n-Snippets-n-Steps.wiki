@@ -21,5 +21,8 @@
 * use >> to fix errors:
 * mvn install **-X** >> C:\U\mvndebug.txt
 
+# LOCAL repo folder is where ?
+* check or update %M2_HOME%\conf\settings.xml
+* <localRepository>C:\U\.m2\repository</localRepository>
 
 
