@@ -16,6 +16,9 @@
 # Force Update, while mvn install ?
 * mvn install **-U**
 
+# Override Conventions of Maven
+* POM.build tag is where we can either override default behaviors of maven commands say goals say plugins
+
 # Debug LOG
 * mvn install **-X** 
 * use >> to fix errors:
