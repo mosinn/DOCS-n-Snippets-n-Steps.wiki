@@ -52,6 +52,7 @@ The JARs must be placed in the local repository in the correct place in order fo
 * REPO URL to put in setting.xml is `<BROWSER-URL>\| REPOSITORY |`
 * VERIFY minimal path edited as `<host-name>\artifactory\ |REPOSITORY|` gives chrome browser result
 * UPDATE M2_HOME>conf>settings.xml with newly discovered path OR if it fails, try download jar and local install
+* IDE>Settings>Maven gives option to point to settings.xml & repo for standalone Maven, so that IDE issues get resolved as well
 
 # BEST DISCOVERY preemptive resolution is ASK:-
 * Online Artifactory access
@@ -121,3 +122,4 @@ The JARs must be placed in the local repository in the correct place in order fo
 
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
+
