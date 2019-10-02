@@ -126,3 +126,6 @@ The JARs must be placed in the local repository in the correct place in order fo
 # Directory structure basics
 * ProjectRoot\src\main\java\ > com.myorg.Hello.java
 
+# MVN FLAGS
+* -Dmaven.test.skip=true
+*  -Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true
