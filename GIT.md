@@ -33,7 +33,8 @@ git config --global user.email sam@example.com
 `git push -u origin <branchname>`
 
 ## Merge changes to  local feature branch, from say remote develop
-..remain in your local branch where you want to have latest remote changes
+`..remain in your local branch where you want to have latest remote changes`
+
 `git merge <remote develop branch where others have committed changes>`
 
 ## Create a local branch from latest dev, then set its upstream tracking so that latest changes can be pulled
