@@ -24,8 +24,17 @@ git config --global user.email sam@example.com
 ## List (all -a) branches
 `git branch --list -a`
 
+## Git add,commit makes files ready for push
+`git add .`
+
+`git commit -m "STORY123 - my message "`
+
 ## Push the branch to your remote repository, so others can use it
-git push origin <branchname>
+`git push -u origin <branchname>`
+
+## Merge changes to  local feature branch, from say remote develop
+..remain in your local branch where you want to have latest remote changes
+`git merge <remote develop branch where others have committed changes>`
 
 ## Create a local branch from latest dev, then set its upstream tracking so that latest changes can be pulled
 `git checkout <dev>`
@@ -38,7 +47,7 @@ git push origin <branchname>
 
 `..finally push to origin, for others to see nu local branch of yours`
 
-`git push origin <my local feature>`
+`git push -u origin <my local feature>`
 
 
 ## Amend last commit (try only on feature branch of yours) , to change commit message or replace a whitespace file mess
