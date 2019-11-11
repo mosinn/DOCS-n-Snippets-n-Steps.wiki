@@ -24,6 +24,34 @@ git config --global user.email sam@example.com
 ## List (all -a) branches
 `git branch --list -a`
 
+## Git status tells local state of working tree
+`git status`
+
+## Git commit history log
+`git log`
+
+## Preview changes, before merging
+`git diff <sourcebranch> <targetbranch>`
+
+## View all the merge conflicts:
+`git diff`
+
+## Undo all local bad changes to start clean
+`git reset --hard origin/master`
+
+##  Delete a branch on your remote repository
+`git push origin :<branchname>`
+
+## Delete local branch
+`git branch -d <branchname>`
+
+## Git grep
+`git grep "foo()"`
+
+## Git diff between current and last 2 commits for a given file
+`git diff HEAD^^ HEAD <path of file>`
+
+
 ## Git add,commit makes files ready for push
 `git add .`
 
