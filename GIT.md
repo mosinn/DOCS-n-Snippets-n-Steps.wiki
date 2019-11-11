@@ -80,6 +80,9 @@ git config --global user.email sam@example.com
 
 `git push -u origin <my local feature>`
 
+`.. in case we didnt clone from remote and just are inventing a new branch for POC:- `
+
+`git remote add origin <remote server>`
 
 ## Amend last commit (try only on feature branch of yours) , to change commit message or replace a whitespace file mess
 `..after a bad commit`
