@@ -3,7 +3,7 @@ git config --global user.name "Sam Smith"
 git config --global user.email sam@example.com
 
 ## Clone a remote repo
-`git clone <url copied from git>`
+`git clone <username@host:/path/to/repository>`
 
 
 ## fetch and merge remote changed
