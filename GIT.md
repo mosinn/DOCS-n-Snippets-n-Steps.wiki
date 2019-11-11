@@ -80,6 +80,10 @@ git config --global user.email sam@example.com
 
 `git push -u origin <my local feature>`
 
+`.. if local branch was named with temporary name till story was wip, use below when real name is known later`
+
+`git push origin local-name:remote-name`
+
 `.. in case we didnt clone from remote and just are inventing a new branch for POC:- `
 
 `git remote add origin <remote server>`
