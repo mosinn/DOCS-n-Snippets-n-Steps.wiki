@@ -1,0 +1,45 @@
+## Git config your username and email
+git config --global user.name "Sam Smith"
+git config --global user.email sam@example.com
+
+## Clone a remote repo
+`git clone <url copied from git>`
+
+
+## fetch and merge remote changed
+`git pull`
+
+## checkout a remote dev branch
+`git checkout develop/xxx`
+
+## JUST init a blank repo for first time on local
+`git init`
+
+## Just switch b/w branches
+`git checkout <branchname>`
+
+## Create local branch and switch to it use -b
+`git checkout -b <branchname>`
+
+## List (all -a) branches
+`git branch -a`
+
+## Push the branch to your remote repository, so others can use it
+git push origin <branchname>
+
+## Create a local branch from latest dev, then set its upstream tracking so that latest changes can be pulled
+`git checkout <dev>`
+
+`git branch -b <my local feature>`
+
+`git branch --set-upstream-to=origin/develop/19.4.0 feature/<my local feature>`
+
+`..keep working locally and pulling latest now`
+
+`..finally push to origin, for others to see nu local branch of yours`
+
+`git push origin <my local feature>`
+
+
+
+
