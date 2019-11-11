@@ -22,7 +22,7 @@ git config --global user.email sam@example.com
 `git checkout -b <branchname>`
 
 ## List (all -a) branches
-`git branch -a`
+`git branch --list -a`
 
 ## Push the branch to your remote repository, so others can use it
 git push origin <branchname>
@@ -39,6 +39,18 @@ git push origin <branchname>
 `..finally push to origin, for others to see nu local branch of yours`
 
 `git push origin <my local feature>`
+
+
+## Amend last commit (try only on feature branch of yours) , to change commit message or replace a whitespace file mess
+`..after a bad commit`
+
+`.. update the file you want to change in last commit, locally`
+
+`git commit --amend `
+
+`..update commit message in vi above opens`
+
+`git push -f origin HEAD`
 
 
 
