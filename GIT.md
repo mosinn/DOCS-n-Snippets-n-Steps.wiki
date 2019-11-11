@@ -54,6 +54,7 @@ git config --global user.email sam@example.com
 
 ## Git add,commit makes files ready for push
 `git add .`
+
 ` .= nu+modified , -u=modified+deleted-nu, -A=everything:nu+modified+deleted `
 
 `git commit -m "STORY123 - my message "`
