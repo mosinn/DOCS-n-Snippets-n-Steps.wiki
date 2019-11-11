@@ -95,7 +95,7 @@ git config --global user.email sam@example.com
 
 `git push -f origin HEAD`
 
-## Uncommit the latest commit
+## Uncommit the latest commit NOT yet pushed to remote
 `git reset HEAD~1`
 
 
