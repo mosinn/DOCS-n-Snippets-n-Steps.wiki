@@ -28,7 +28,7 @@ git config --global user.email sam@example.com
 `git status`
 
 ## Git commit history log
-`git log`
+`git log --author=tim --pretty=oneline --decorate --all`
 
 ## Preview changes, before merging
 `git diff <sourcebranch> <targetbranch>`
