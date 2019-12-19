@@ -2,7 +2,7 @@
 # RegEx# 
 
 
-* Find Near words:-
+* Find Near words {1,6} specifying min and max distance between words here at least 1 and at most 6:-
 * \b(word1|word2|word3)(?:\W+\w+){1,6}?\W+(word1|word2|word3)\b
 * Find Near %words% multiline:-
 * \b(.\*word1.\*|word2|word3)(?:\W+\w+){1,6}?\W+(.\*word1.\*|word2|word3)\b
