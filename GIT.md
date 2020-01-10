@@ -88,6 +88,37 @@ git config --global user.email sam@example.com
 
 `git remote add origin <remote server>`
 
+## MOVING to a new branch for re-implementation while maintaining older branch untouched
+
+#### Save current working tree if I want to replicate same into new branch
+`git stash`
+
+#### Switch to latest dev branch
+`git checkout feature/dev`
+
+#### Pull latest
+`git pull`
+
+#### create and checkout new branch out of latest dev, locally (-b flag if used makes it single step one)
+`git branch feature/my-new-local-branch`
+#### 
+`git checkout feature/my-new-local-branch`
+
+
+#### Make local branch follow remote dev
+`git branch --set-upstream-to=origin/develop/20.1.0 feature/my-new-local-branch`
+#### 
+`git branch --set-upstream-to=origin/release/20.1.0 feature/my-new-local-branch`
+
+#### Copy back stash - might not help fully
+`git stash pop`
+
+#### Copy files from one branch to the one we are on - Works fully if we goto older commit and copy all relevant file name paths and use below to transfer
+`git checkout feature/my- older- local-branch python-ui/web/payment/src/main/resources/js/common/generateCsvUtil.js `
+`....`
+
+
+
 ## Amend last commit (try only on feature branch of yours) , to change commit message or replace a whitespace file mess
 `..after a bad commit`
 
