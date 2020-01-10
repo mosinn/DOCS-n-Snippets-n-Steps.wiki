@@ -113,7 +113,7 @@ git config --global user.email sam@example.com
 #### Copy back stash - might not help fully
 `git stash pop`
 
-#### Copy files from one branch to the one we are on - Works fully if we goto older commit and copy all relevant file name paths and use below to transfer
+#### Copy files from one branch to the one we are on - Works fully if we goto older commit on web git and copy all relevant file name paths and use below to transfer
 `git checkout feature/my-older-local-branch projName/path/...../js/.../abcUtil.js `
 `....`
 
