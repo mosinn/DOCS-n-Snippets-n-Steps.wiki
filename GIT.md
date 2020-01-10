@@ -106,15 +106,15 @@ git config --global user.email sam@example.com
 
 
 #### Make local branch follow remote dev
-`git branch --set-upstream-to=origin/develop/20.1.0 feature/my-new-local-branch`
+`git branch --set-upstream-to=origin/dev/00.1.0 feature/my-new-local-branch`
 #### 
-`git branch --set-upstream-to=origin/release/20.1.0 feature/my-new-local-branch`
+`git branch --set-upstream-to=origin/rel/00.1.0 feature/my-new-local-branch`
 
 #### Copy back stash - might not help fully
 `git stash pop`
 
 #### Copy files from one branch to the one we are on - Works fully if we goto older commit and copy all relevant file name paths and use below to transfer
-`git checkout feature/my- older- local-branch python-ui/web/payment/src/main/resources/js/common/generateCsvUtil.js `
+`git checkout feature/my-older-local-branch projName/web/payment/src/main/...../js/.../abcUtil.js `
 `....`
 
 
