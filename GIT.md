@@ -134,6 +134,12 @@ git config --global user.email sam@example.com
 `git reset HEAD~1`
 
 ## RENAME branch - while on same branch in local
-git branch -m feature/newName
+`git branch -m feature/newName`
+### RENAME branch - If you are on a different branch:
+`git branch -m old-name new-name`
+### RENAME branch - Delete the old-name remote branch and push the new-name local branch
+`git push origin :old-name new-name`
+### RENAME branch - Reset the upstream branch for the new-name local branch.Switch to the branch and then
+`git push origin -u new-name`
 
 
