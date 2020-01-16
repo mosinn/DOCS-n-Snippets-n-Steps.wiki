@@ -133,6 +133,7 @@ git config --global user.email sam@example.com
 ## Uncommit the latest commit NOT yet pushed to remote
 `git reset HEAD~1`
 
-
+## RENAME branch - while on same branch in local
+git branch -m feature/newName
 
 
