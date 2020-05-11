@@ -1,5 +1,5 @@
 ##  Session change
-alter session set schema_user = abc;
+ALTER SESSION SET CURRENT_SCHEMA = abcUserNoQuotes
 
 ## DB column TS and want to query by date string ?
 
