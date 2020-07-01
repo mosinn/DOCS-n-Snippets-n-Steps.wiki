@@ -2,6 +2,8 @@
 
 @UtilityClass (Lombok) useful for final marking with private invisible constructor
 
+# No Arg Constructor useful generation by Lombok
+@NoArgsConstructor
 
 
 # Disable check-style error on a code block
