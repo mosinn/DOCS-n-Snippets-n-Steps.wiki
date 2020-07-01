@@ -3,3 +3,6 @@
 
 ###Mockito Wiki:
 [https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html)
+
+### CHAINED METHODS testing
+ @Mock(answer = Answers.RETURNS_DEEP_STUBS)
