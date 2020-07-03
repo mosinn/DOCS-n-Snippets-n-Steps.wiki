@@ -33,6 +33,8 @@
 - Use @Valid near @RequestBody
 - Add @NotNull etc in RequestBody representing Bean, and add messages as well 
 - We can change response structure in same way as above, and use ex.getBindingResult to change response details.
+- Here difference is we @Override handleMethodArgumentNotValid()
+- We get details to be set into custom exception pojo, using ex.getBindingResult()
 
 
 
