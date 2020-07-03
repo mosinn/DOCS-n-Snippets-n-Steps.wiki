@@ -14,3 +14,6 @@
 
 # Jackson write date as Human readable when in bean
 - spring.jackson.serialization.write-dates-as-timestamps=false
+
+# POST should return 201 not 200 ie 201 CREATED http status. Also as per rest good practice should return URI of created resource using:
+- inside Controller > ServletUriComponentsBuilder.fromCurrentRequest.path("{id}").buildAndExpand(newUser.getId()).toUri()
