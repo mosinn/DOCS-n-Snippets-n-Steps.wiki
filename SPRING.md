@@ -35,6 +35,20 @@
 - We can change response structure in same way as above, and use ex.getBindingResult to change response details.
 - Here difference is we @Override handleMethodArgumentNotValid()
 - We get details to be set into custom exception pojo, using ex.getBindingResult()
+- Impl lib is hibernate-validator~jar
+- Maven changes not needed as already part of spring-boot-web-starter
+-
+
+# HATEOS
+- https://www.udemy.com/course/microservices-with-spring-boot-and-spring-cloud/learn/lecture/8005652#overview
+- ControllerLinkBuilder.* static
+- Instead of normal response, we return wrapped response. Wrapper is [Resource<RealObject>]
+- After building real object from service, we decorate the wrapper code using above static import and inject that there and return.
+- Wrapper<ActualReturnType> + wrapper.add(linkTo.withRel() where linkTo = Resource.linkTo(methodOn(this.getClass()).someLocalMappedMethod())
+-  
+
+
+
 
 
 
