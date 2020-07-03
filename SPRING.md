@@ -27,7 +27,12 @@
 - Copy then <@Override no :) > handle<CUSTOM>Exception() impl along with its starting @ExceptionHandler annotation...
 - @ExceptionHandler annotation is key here, method is not overridden and can be custom name
 - FILTERS how to do ?
-- 
+
+# VALIDATION
+- https://www.udemy.com/course/microservices-with-spring-boot-and-spring-cloud/learn/lecture/8005648#overview
+- Use @Valid near @RequestBody
+- Add @NotNull etc in RequestBody representing Bean, and add messages as well 
+- We can change response structure in same way as above, and use ex.getBindingResult to change response details.
 
 
 
