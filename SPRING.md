@@ -18,3 +18,16 @@
 # POST should return 201 not 200 ie 201 CREATED http status. Also as per rest good practice should return URI of created resource using:
 - inside Controller > URI uri = ServletUriComponentsBuilder.fromCurrentRequest.path("{id}").buildAndExpand(newUser.getId()).toUri()
 - return ResponseEntity.created(uri).build();
+
+# MVC - CUSTOM EXCEPTION STRUCTURE, instead of default structure from Spring ? @ResponseStatus on EXCEPTION class NOT ENOUGH? 
+- https://www.udemy.com/course/microservices-with-spring-boot-and-spring-cloud/learn/lecture/8005638#overview
+- Extend <ResponseEntityExceptionHandler> abstract class from Spring 
+- Annotate to tell Spring it applies to ALL CONTROLLERS - @ControllerAdvice
+- Add @RestController as well
+- Copy then <@Override no :) > handle<CUSTOM>Exception() impl along with its starting @ExceptionHandler annotation...
+- @ExceptionHandler annotation is key here, method is not overridden and can be custom name
+- FILTERS how to do ?
+- 
+
+
+
