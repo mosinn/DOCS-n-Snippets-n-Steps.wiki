@@ -45,7 +45,7 @@
 - Instead of normal response, we return wrapped response. Wrapper is [Resource<RealObject>]
 - After building real object from service, we decorate the wrapper code using above static import and inject that there and return.
 - Wrapper<ActualReturnType> + wrapper.add(linkTo.withRel() where linkTo = Resource.linkTo(methodOn(this.getClass()).someLocalMappedMethod())
--  
+- In summary, HATEOS spits out a wrapped initial response, with _links{} add-on, of OTHER MAPPED controller method's POSTMAN URL
 
 
 
