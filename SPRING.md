@@ -49,6 +49,7 @@
 
 
 # AUTHENTICATION and AUTHORISATION
+- https://www.baeldung.com/spring-security-method-security
 - https://www.youtube.com/watch?v=i21h6ThUiWc
 - https://www.youtube.com/watch?v=AQ-JMjPoPIc
 - https://www.youtube.com/watch?v=TNt3GHuayXs
