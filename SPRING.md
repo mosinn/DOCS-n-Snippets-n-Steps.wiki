@@ -48,7 +48,9 @@
 - In summary, HATEOS spits out a wrapped initial response, with _links{} add-on, of OTHER MAPPED controller method's POSTMAN URL
 
 
-
+# AUTHENTICATION and AUTHORISATION
+- https://www.youtube.com/watch?v=iyXne7dIn7U
+- https://www.youtube.com/watch?v=payxWrmF_0k
 
 
 
