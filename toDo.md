@@ -1,3 +1,5 @@
+* Spring boot
+* Spring security oAuth 
 * Hateoas
 * Mockito
 * Swagger
@@ -11,6 +13,7 @@
 * Jenkins
 * Udeploy
 * Lombok
+* SLG4J
 * Lambda
 * Optional
 * Stream
