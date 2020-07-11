@@ -6,3 +6,7 @@
 
 ### CHAINED METHODS testing
  @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+
+### MVC
+Controller must be tested using 
+``
