@@ -9,4 +9,8 @@
 
 ### MVC
 Controller must be tested using 
-``
+* @RunWith(SpringRunner.class)
+* @SpringBootTest
+* @AutoConfigureMockMvc
+* ...class...
+* @Autowire MockMvc mockMvc
