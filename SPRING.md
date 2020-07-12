@@ -57,5 +57,7 @@
 - https://www.youtube.com/watch?v=iyXne7dIn7U
 - https://www.youtube.com/watch?v=payxWrmF_0k
 
-
+# Load YML properties as ready made objects eg Maps
+- https://docs.spring.io/spring-boot/docs/1.2.5.RELEASE/reference/html/boot-features-external-config.html
+- When the @EnableConfigurationProperties annotation is applied to your @Configuration, any beans annotated with @ConfigurationProperties will be automatically configured from the Environment properties. 
 
