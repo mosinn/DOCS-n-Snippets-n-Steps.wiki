@@ -8,3 +8,5 @@
 * \b(.\*word1.\*|word2|word3)(?:\W+\w+){1,50}?\W+(.\*word1.\*|word2|word3)\b
 * Source: https://www.regular-expressions.info/near.html
 
+# Javas (not script) regex builder , used to see how to replace parts of string after building regex
+* https://www.regexplanet.com/advanced/java/index.html
