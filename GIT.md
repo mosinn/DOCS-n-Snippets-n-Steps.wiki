@@ -124,9 +124,9 @@ git config --global user.email sam@example.com
 
 `.. update the file you want to change in last commit, locally`
 
-` discard all other changes to keep tree clean with only missed changes dirty
+` discard all other changes to keep tree clean with only missed changes dirty`
 
-` git add .
+` git add .`
 
 `git commit --amend `
 
