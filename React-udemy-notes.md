@@ -1,6 +1,7 @@
 * To write a Class in js, start to write exact as in java, even func impl and instantiation using new of objects, then just remove
 > * visibility mods/return types/types in var declaration as we just use const
 > * constructor name is constructor
+> * dont attempt to declare traditional member variables, instead use constructor and this.x inside
 > * no visibility mods like public/private
 > * Var assignment is not against types like MyClass cc = new Myclass; but only against const cc = new MyClass();
 > * no use of key words like return, static, final etc.
