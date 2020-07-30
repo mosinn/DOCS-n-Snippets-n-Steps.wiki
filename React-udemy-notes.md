@@ -1,3 +1,11 @@
+* To write a Class in js, start to write exact as in java, even func impl and instantiation using new of objects, then just remove
+> * visibility mods/return types/types in var declaration as we just use const
+> * constructor name is constructor
+> * no visibility mods like public/private
+> * Var assignment is not against types like MyClass cc = new Myclass; but only against const cc = new MyClass();
+> * no use of key words like return, static, final etc.
+> * Only key key-words visible in class are CLASS outside, then const/let/; inside
+
 * let and const are new var in js
 * let = var, const = never changing constant values
 * arrow func is like lambda only -> is here => eg const mylambda = ?
