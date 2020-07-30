@@ -5,7 +5,7 @@
 > * no visibility mods like public/private
 > * Var assignment is not against types like MyClass cc = new Myclass; but only against const cc = new MyClass();
 > * no use of key words like return, static, final etc.
-> * Only key key-words visible in class are CLASS outside, then const/let/()/{}/; inside
+> * Only key key-words visible in class are class/extends/import outside, then const/let/()/{}/; inside
 
 * let and const are new var in js
 * let = var, const = never changing constant values
