@@ -13,3 +13,4 @@ in ES7, is more even more like java as even member vars can be declared without 
 * let = var, const = never changing constant values
 * arrow func is like lambda only -> is here => eg const mylambda = ?
 *  const mylambda = (x,y) => return x*y; OR const mylambda =  (x,y) => x*y ;
+* Because normal x = y way of copy is copy pointer (like java) in JS, to avoid mutability issues across pointers, best use ... spread operator like say Pers={name=max} ; Per2 = {...Pers}; pers.name=newName; Still Per2.name will be max
