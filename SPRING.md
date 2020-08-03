@@ -64,3 +64,4 @@
 - When the @EnableConfigurationProperties annotation is applied to your @Configuration, any beans annotated with @ConfigurationProperties will be automatically configured from the Environment properties. 
 
 # @DependsOn , @Primary @Order and control bean dependency initialization order if that needs to be controlled
+- https://www.baeldung.com/circular-dependencies-in-spring gives details
