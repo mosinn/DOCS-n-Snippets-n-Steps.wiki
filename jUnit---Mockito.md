@@ -5,7 +5,10 @@
 [https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html)
 
 ### CHAINED METHODS testing
- @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+- @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+- USeful for builder pattern, however, verification of only last method in chain is possible.
+- traditional way is individual  stubbing
+- https://www.baeldung.com/mockito-fluent-apis
 
 ### MVC
 ## Spring Boot CONTROLLER jUnit4
