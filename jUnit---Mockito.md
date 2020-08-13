@@ -18,3 +18,8 @@ Controller must be tested using
 * @AutoConfigureMockMvc
 * ...class...
 * @Autowire MockMvc mockMvc
+
+# DONT Mock everything eg POJOS, instead fill and use
+- https://www.baeldung.com/java-faker
+- http://mtedone.github.io/podam/
+- https://github.com/j-easy/easy-random
