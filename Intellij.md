@@ -17,4 +17,5 @@
 * java 12 has beautiful switch expressions instead of that ladder
 * variable data flow analysis - ctrl+shift+P+P
 * ctrl+kommit , in dialog watch icon remembers various commit messages used previously
-* 
+* DEBUG, in evaluate expression dialog, there is "view as" > "create" which lets us see an Object added to watch which normally displays its hash, instead, we can introspect an set a specific property directly from watch tab
+*
