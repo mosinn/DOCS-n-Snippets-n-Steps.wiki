@@ -1,0 +1,12 @@
+* set keymap to classic or eclipse.
+* set dark theme.
+* install presentation assistant, spring assistant, ace jump.
+* alt+ number focuses that tab.
+* sh+ctr+t opens OR creates a junit.
+* git annotations give line history.
+* LIVE TEMPLATES psvm sout iter .
+* ctrl+E recent files OR any editor windows.
+* ctrl+shift+alt+N - directlyOpen method name from anywhere.
+* in search ALL, prefix of / gives IDE commands available.
+* keymap, search for something, reassign a abbreviation of what you use most.
+* ctrl+sp gives basic completion, ctrl+sp+shift gives smart completion  eg inside if (something.) , that will only suggest boolean returning auto completion.
