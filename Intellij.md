@@ -15,4 +15,6 @@
 * multiple cursors for xml tags - shift+alt+mouse
 * alt+enter code rewrite suggestion
 * java 12 has beautiful switch expressions instead of that ladder
+* variable data flow analysis - ctrl+shift+P+P
+* ctrl+kommit , in dialog watch icon remembers various commit messages used previously
 * 
