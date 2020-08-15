@@ -14,4 +14,5 @@
 * ctrl+V NOOO ctrl+shift+V (clipboard history)
 * multiple cursors for xml tags - shift+alt+mouse
 * alt+enter code rewrite suggestion
+* java 12 has beautiful switch expressions instead of that ladder
 * 
