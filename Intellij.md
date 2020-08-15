@@ -10,3 +10,4 @@
 * in search ALL, prefix of / gives IDE commands available.
 * keymap, search for something, reassign a abbreviation of what you use most.
 * ctrl+sp gives basic completion, ctrl+sp+shift gives smart completion  eg inside if (something.) , that will only suggest boolean returning auto completion.
+* If we have a JSON string variable, its hard to read/edit, use ALT+Enter> Language Injection, to let it be more readable
