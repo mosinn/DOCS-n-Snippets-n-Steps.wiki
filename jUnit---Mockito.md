@@ -23,3 +23,57 @@ Controller must be tested using
 - https://www.baeldung.com/java-faker
 - http://mtedone.github.io/podam/
 - https://github.com/j-easy/easy-random
+
+### SPRING @Value injection approaches - Easiest is ReflectionTestUtils.setField
+- https://stackoverflow.com/questions/17353327/populating-spring-value-during-unit-test
+- ReflectionTestUtils.setField (No SpringBoot test runner needed and no config creation needed)
+- Non Spring Boot Spring
+
+`@RunWith(SpringJUnit4ClassRunner.class)`
+`@ContextConfiguration(classes = FooTest.Config.class)`
+`@TestPropertySource(properties = {`
+    `"some.bar.value=testValue",`
+`})`
+`public class FooTest {`
+
+  `@Value("${some.bar.value}")`
+  `String bar;`
+
+  `@Test`
+  `public void testValueSetup() {`
+    `assertEquals("testValue", bar);`
+  `}`
+
+
+  `@Configuration`
+  `static class Config {`
+
+    `@Bean`
+    `public static PropertySourcesPlaceholderConfigurer propertiesResolver() {`
+        `return new PropertySourcesPlaceholderConfigurer();`
+    `}`
+
+  `}`
+
+ `}`
+
+- OR In case of SpringBoot we have following code
+
+`@SpringBootTest`
+`@SpringBootConfiguration`
+`@RunWith(SpringJUnit4ClassRunner.class)`
+`@TestPropertySource(properties = {`
+    `"some.bar.value=testValue",`
+`})`
+`public class FooTest {`
+
+  `@Value("${some.bar.value}")`
+  `String bar;`
+
+  `@Test`
+  `public void testValueSetup() {`
+    `assertEquals("testValue", bar);`
+  `}`
+
+`}`
+ 
