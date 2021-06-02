@@ -3,5 +3,6 @@
 * eg. find / -type d -name .m2
 * find /dir/path/look/up -name --dir-name-here--
 * find . -name "pattern" -print eg of pattern= *.txt
+* type : d is directory, f is file
 * https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/
 
