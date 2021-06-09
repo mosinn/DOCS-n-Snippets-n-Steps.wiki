@@ -18,4 +18,10 @@
 * variable data flow analysis - ctrl+shift+P+P
 * ctrl+kommit , in dialog watch icon remembers various commit messages used previously
 * DEBUG, in evaluate expression dialog, there is "view as" > "create" which lets us see an Object added to watch which normally displays its hash, instead, we can introspect an set a specific property directly from watch tab
-*
+* 
+
+# Auto ignored POMS when importing a Module ?
+* In Settings > Build, Execution, Deployment > Build Tools > Maven > Ignored Files
+* In above, sometimes due to weird behaviour of importing a fresh checkout unknown git repo, even for first time, is not Java detected
+* Go to above setting and see if POMs are ignored soon after import and uncheck them to resolve issue
+* Restart IDE with Invalidate Caches
