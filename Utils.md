@@ -17,4 +17,4 @@
         String number = input.replaceFirst("(\\d{2})(\\d{2})(\\d{2})(\\d+)", "---");
         System.out.println(number);`
 
-### ?
+### Use org.apache.commons.lang.StringUtils to do a PADLEFT on "123" to get "    123";
