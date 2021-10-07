@@ -1,3 +1,66 @@
+### Junit Mockito/Powermock Template
+`package myPackage;`
+`import static org.mockito.Matchers.any;`
+`import static org.mockito.Mockito.when;`
+`import org.junit.Before;`
+`import org.junit.Test;`
+`import org.junit.runner.RunWith;`
+`import org.mockito.Answers;`
+`import org.mockito.ArgumentCaptor;`
+`import org.mockito.Captor;`
+`import org.mockito.InjectMocks;`
+`import org.mockito.Mock;`
+`import org.mockito.Mockito;`
+`import org.powermock.api.mockito.PowerMockito;`
+`import org.powermock.core.classloader.annotations.PrepareForTest;`
+`import org.powermock.modules.junit4.PowerMockRunner;`
+`import com.anz.commons.python.payment.api.rule.PaymentFact;`
+`import com.anz.commons.python.payment.model.PaymentRequest;`
+`import junit.framework.TestCase;`
+`//@RunWith(MockitoJUnitRunner.class)`
+`@RunWith(PowerMockRunner.class)`
+`@PrepareForTest(com.xxx.util.MyStaticMethodContainingUtil.class)`
+`public class MyClassTest extends TestCase {
+
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+    SomeObjectToBeMocked injectedMock;
+
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+    SomeOtherObjectToBeMocked someMock;
+
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+    SomeOtherObjectToBeMocked anotherMock;
+
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+    SomeOtherObjectToBeMocked yetAnotherMock;
+
+    @Captor
+    ArgumentCaptor<SomeArgTypeToBeCapturedWhichIsPassedToAboveMockedObjectsMethodCall> requestArgumentCaptor;
+
+    @InjectMocks
+    private MyClassUnderTest myClassUnderTest;
+
+    @Test
+    public void testExecute() {
+
+        // Stub
+        Mockito.when(MyNONStaticMockitoMock.someMethod(any())).thenReturn(someMock);
+        PowerMockito.whenNew(MyStaticMethodUtil.class).withNoArguments().thenReturn(anotherMock);
+        PowerMockito.when(anotherMock.someMethod()).thenReturn(yetAnotherMock);
+
+        // Test
+        myClassUnderTest.doSomethingToTriggerTest();
+
+        // Assert
+        assertEquals("", "");
+    }
+
+    @Before
+    public void setup() throws Exception {
+
+    }
+}
+`
 ### If we expect method under test  will throw and exception
  @Test(expected = NameNotFoundException.class)
 
