@@ -19,7 +19,7 @@
 `import junit.framework.TestCase;`
 `//@RunWith(MockitoJUnitRunner.class)`
 `@RunWith(PowerMockRunner.class)`
-`@PrepareForTest(com.xxx.util.MyStaticMethodContainingUtil.class)`
+`@PrepareForTest(value = {com.xxx.util.MyStaticMethodContainingUtil.class, class2.class})`
 `public class MyClassTest extends TestCase {
 
     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
