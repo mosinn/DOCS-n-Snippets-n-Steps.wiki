@@ -143,3 +143,8 @@ Controller must be tested using
 ### Some scenario where impossible to use mockito, like new object created inside private method, and by default, say we need that to return "our" data when interacted with in subsequent lines
 https://newbedev.com/mocking-a-private-variable-that-is-assumed-to-exist
 `PowerMockito.whenNew(Foo.class).withNoArguments().thenReturn(foo);`
+
+### Mock Private Method inside a Static Class
+https://stackoverflow.com/questions/25594090/how-can-i-mock-private-static-method-with-powermockito
+`PowerMockito.spy(MyStaticClass.class);
+doReturn(true).when(MyStaticClass.class, "myPRIVATEMethod", anyString(), anyInt());`
