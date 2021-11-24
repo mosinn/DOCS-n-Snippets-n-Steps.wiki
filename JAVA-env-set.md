@@ -79,6 +79,8 @@ export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$MAVEN_HOME/bin:$PATH
 ```console
 #!/bin/bash
 
+# type history and then select command using !5
+
 # Set the location of your HISTFILE
 echo "export HISTFILE=/Users/meeeeeee/.bash_history" >> ~/.bash_profile
 
