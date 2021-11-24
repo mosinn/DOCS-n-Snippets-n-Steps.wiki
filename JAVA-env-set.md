@@ -74,3 +74,21 @@ echo JAVA_HOME=$JAVA_HOME
 echo M2_HOME=$M2_HOME
 export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$MAVEN_HOME/bin:$PATH
 ```
+
+# HISTORY CONFIG MAC
+```console
+#!/bin/bash
+
+# Set the location of your HISTFILE
+echo "export HISTFILE=/Users/meeeeeee/.bash_history" >> ~/.bash_profile
+
+# Number of lines to keep (1000 in this example)
+echo "export HISTFILESIZE=1000" >> ~/.bash_profile
+
+# Set how many commands to keep in the current session history list
+echo "export HISTSIZE=80" >> ~/.bash_profile
+
+# Ignore commands that start with a space
+echo "export HISTIGNORE=\"&:[ ]*:exit\"" >> ~/.bash_profile
+
+```
