@@ -146,4 +146,8 @@ git config --global user.email sam@example.com
 ### RENAME branch - Reset the upstream branch for the new-name local branch.Switch to the branch and then
 `git push origin -u new-name`
 
-
+## DELETE branch
+### REMOTE first
+`git push -d <remote_name> <branchname>`
+### LOCAL second
+`git branch -d <branchname>`
