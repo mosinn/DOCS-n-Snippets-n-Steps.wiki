@@ -7,3 +7,6 @@
 
 # Copy docker file system to local for inspection, while container has been started with (@a.1)
 - `docker cp <imageid>:/<docker folder path to copy> -space- c:\U`
+
+# Auto cleanup after container exits
+- --rm flag to be used when starting up the container
