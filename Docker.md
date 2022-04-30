@@ -11,7 +11,7 @@
 # Auto cleanup after container exits
 - --rm flag to be used when starting up the container
 
-# Load multiple volumes while running container, specify Container Name etc, eg envoy
+# Load multiple volumes while running container, specify Container Name etc, unix \ line separator multiline etc eg envoy
 - `docker run --name envoy --rm -it \`
 - `-v /Users/hakakm/U/repos/innovation/envoy/config/envoy-custom.yaml:/envoy-custom.yaml \`
 - `-v /Users/hakakm/U/repos/innovation/envoy/logs:/logs \`
