@@ -65,3 +65,6 @@
 
 # @DependsOn , @Primary @Order and control bean dependency initialization order if that needs to be controlled
 - https://www.baeldung.com/circular-dependencies-in-spring gives details
+
+# SPRING JWT method SECURITY
+- https://www.baeldung.com/spring-security-create-new-custom-security-expression
