@@ -50,7 +50,7 @@
 
 #### Import EVERY EXPORT available in module-having-function-to-be-spied dependency, inside TEST file using syntax below:
 ```
-import * as mySpiedModule from './hooks/myModuleWithSomeNamedExportsToBeSpied'
+import * as mySpiedModule from './hooks/myParentsDependencyModuleWithSomeNamedExportsToBeSpied'
 ```
 #### No need for TOP level mock declaration, if sometimes using SPIED IMPL and sometimes REAL IMPL
 
