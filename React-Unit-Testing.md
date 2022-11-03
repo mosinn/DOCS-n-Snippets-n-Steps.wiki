@@ -1,6 +1,6 @@
 
 ---------
-## To Mock a child  module, while testing a Parent module:
+## To WHOLE-ISTICALLY Mock a child  module i.e. every function exported from it, while testing a Parent module:
 
 #### Setup the Mock at top level, outside any function, directly
 ```
