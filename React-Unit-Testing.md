@@ -1,6 +1,6 @@
 
 ---------
-## To WHOLE-ISTICALLY Mock a child  module i.e. every function exported from it, while testing a Parent module:
+## Mocking - To WHOLE-ISTICALLY Mock a child  module i.e. every function exported from it, while testing a Parent module:
 
 #### Setup the Mock at top level, outside any function, directly
 ```
@@ -46,7 +46,7 @@
    expect(screen.getByText('--html--XXXMYCOMPONENTXXX')).toBeInTheDocument();
   ```
 
-### Spy a Parent (under test) module's, specific import-ed dependency child module's NAMED EXPORT FUNCTION (export funcXYZ = () =>{..}) (not {object), so that I control what that spied function returns during testA on Parent, but during testB on Parent, uses ACTUAL IMPL of that spied function
+### Spying - Spy on a Parent (under test) module's, specific import-ed dependency child module's NAMED EXPORT FUNCTION (export funcXYZ = () =>{..}) (not {object), so that I control what that spied function returns during testA on Parent, but during testB on Parent, uses ACTUAL IMPL of that spied function
 
 #### Import EVERY EXPORT available in module-having-function-to-be-spied dependency, inside TEST file using syntax below:
 ```
