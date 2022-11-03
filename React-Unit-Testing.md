@@ -5,7 +5,7 @@
 #### Setup the Mock at top level, outside any function, directly
 ```
   // import ...
-  // Soon after 'imports' do below mock declaration at top level, ie. NOT inside any func(), including any beforeAll():-
+  // Soon after 'imports' within the Test file, do below mock declaration at top level, ie. NOT inside any func(), including any beforeAll():-
 
   // WARNING: below mock function name MUST begin with prefix mock...else it doesn't seem to work
   const mockPropsCaptorer_XXXMYCOMPONENTXXX = jest.fn();
