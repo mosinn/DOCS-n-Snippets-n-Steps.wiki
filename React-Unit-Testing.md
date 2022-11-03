@@ -5,6 +5,7 @@
 #### Setup the Mock at top level, outside any function, directly
 ```
   // import ...
+
   // Soon after 'imports' within the Test file, do below mock declaration at top level, ie. NOT inside any func(), including any beforeAll():-
 
   // WARNING: below mock function name MUST begin with prefix mock...else it doesn't seem to work
@@ -15,13 +16,16 @@
   // WARNING: below jest.mock invocation MUST happen at TOP level, NOT inside any HELPER function. Else mocking doesn't seem to work
   jest.mock('./<<relative-to-test-file>>/XXXMYCOMPONENTXXX', () => (props) => {
   
-  // Ref-1. Capture 'props' into an EXTERNAL mock func, is ONE thing we do here, as that is later used in test
-  mockPropsCaptorer_XXXMYCOMPONENTXXX(props);
+    // Ref-1. Capture 'props' into an EXTERNAL mock func, is ONE thing we do here, as that is later used in test
+    mockPropsCaptorer_XXXMYCOMPONENTXXX(props);
 
-  // Ref-2. PRINT simplified html is SECOND thing we can do here, so that mocked component prints some HTML. 
-  // We can assert later that Parent document contains mocked child  
-  return <div>--html--XXXMYCOMPONENTXXX</div>
+    // Ref-2. PRINT simplified html is SECOND thing we can do here, so that mocked component prints some HTML. 
+    // We can assert later that Parent document contains mocked child  
+    return <div>--html--XXXMYCOMPONENTXXX</div>
+
 });
+
+
 ```
 #### Print the HTML to view it, inside test
   ```
@@ -35,14 +39,12 @@
   ```
   expect(mockPropsCaptorer_XXXMYCOMPONENTXXX).toHaveBeenCalledWith({'enter-anything-first-time-to-let-test-throw-expected-val':''});
   ```
-
  
  #### Ref-2. Assert mocked component HTML was rendered, in test
   ```
   // Assert component was rendered inside dome >> 
    expect(screen.getByText('--html--XXXMYCOMPONENTXXX')).toBeInTheDocument();
   ```
-
 
 ### Spy a Parent (under test) module's, specific import-ed dependency child module's NAMED EXPORT FUNCTION (export funcXYZ = () =>{..}) (not {object), so that I control what that spied function returns during testA on Parent, but during testB on Parent, uses ACTUAL IMPL of that spied function
 
@@ -58,26 +60,32 @@ import * as mySpiedModule from './hooks/myModuleWithSomeNamedExportsToBeSpied'
 
 ```
 describe('testing needing SPY implementation', () => {
+
       // @ts-ignore
       let spyOn_mySpiedModule_funcXYZ;
+
       beforeAll( () => {
+        // Spy ref handle is created at this point, but implementation is still original
         spyOn_mySpiedModule_funcXYZ = jest.spyOn(mySpiedModule, "funcXYZ");
       });
+
       afterAll(()=>{
         // @ts-ignore
         
-        // This mockRestore() on spy ref, is what removes any mock implementations appended to spy, once we are done, in afterAll
+        // This mockRestore() on spy ref, is what removes any mock implementations overriding original impl
         spyOn_mySpiedModule_funcXYZ.mockRestore();
       });
+
       it ('should use modified mock implementation returning value1 on some specific func of spied module', async () => {
-         // PROVIDE MOCK IMPLEMENTATION and USE
+          // PROVIDE MOCK IMPLEMENTATION and USE subsequently the effects inside parent, while running a test
          spyOn_mySpiedModule_funcXYZ.mockImplementation(() => {return {someProp: true}});
 
          // invoke Parent under test rendering as usual
          // assert Parent behaviour with value1
       }));
+
       it ('should use modified mock implementation returning value2 on some specific func of spied module', async () => {
-         // PROVIDE MOCK IMPLEMENTATION and USE
+         // PROVIDE MOCK IMPLEMENTATION and USE...
          spyOn_mySpiedModule_funcXYZ.mockImplementation(() => {return {someProp: false}});
 
          // invoke Parent under test rendering as usual
