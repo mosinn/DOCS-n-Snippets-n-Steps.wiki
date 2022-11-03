@@ -44,5 +44,45 @@
   ```
 
 
+### Spy a Parent (under test) module's, specific import-ed dependency child module's NAMED EXPORT FUNCTION (export funcXYZ = () =>{..}) (not {object), so that I control what that spied function returns during testA on Parent, but during testB on Parent, uses ACTUAL IMPL of that spied function
+
+#### Import EVERY EXPORT available in module-having-function-to-be-spied dependency, inside TEST file using syntax below:
+```
+import * as mySpiedModule from './hooks/myModuleWithSomeNamedExportsToBeSpied'
+```
+#### No need for TOP level mock declaration, if sometimes using SPIED IMPL and sometimes REAL IMPL
+
+```
+```
+#### In describe(... test case, where spy-impl is needed, we specify SPY implementation in beforeEach(), then in afterEach we RESTORE REAL implementation, so that OTHER describes() DONT get impacted or dont see modified implementation
+
+```
+describe('testing needing SPY implementation', () => {
+      // @ts-ignore
+      let spyOn_mySpiedModule_funcXYZ;
+      beforeAll( () => {
+        spyOn_mySpiedModule_funcXYZ = jest.spyOn(mySpiedModule, "funcXYZ");
+      });
+      afterAll(()=>{
+        // @ts-ignore
+        spyOn_mySpiedModule_funcXYZ.mockRestore();
+      });
+      it ('should use modified mock implementation returning value1 on some specific func of spied module', async () => {
+         // PROVIDE MOCK IMPLEMENTATION and USE
+         spyOn_mySpiedModule_funcXYZ.mockImplementation(() => {return {someProp: true}});
+
+         // invoke Parent under test rendering as usual
+         // assert Parent behaviour with value1
+      }));
+      it ('should use modified mock implementation returning value2 on some specific func of spied module', async () => {
+         // PROVIDE MOCK IMPLEMENTATION and USE
+         spyOn_mySpiedModule_funcXYZ.mockImplementation(() => {return {someProp: false}});
+
+         // invoke Parent under test rendering as usual
+         // assert Parent behaviour with value2
+      }));
+});
+```
+
 
 
