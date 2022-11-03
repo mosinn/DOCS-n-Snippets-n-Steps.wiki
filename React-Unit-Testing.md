@@ -65,7 +65,7 @@ describe('testing needing SPY implementation', () => {
       let spyOn_mySpiedModule_funcXYZ;
 
       beforeAll( () => {
-        // Spy ref handle is created at this point, but implementation is still original
+        // Spy ref handle is created at this point, AND, NOW implementation is jests' dummy MOCK, so even after no more override, we still need to RESTORE once done with test
         spyOn_mySpiedModule_funcXYZ = jest.spyOn(mySpiedModule, "funcXYZ");
       });
 
