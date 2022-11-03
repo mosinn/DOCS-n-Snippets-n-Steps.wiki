@@ -65,6 +65,8 @@ describe('testing needing SPY implementation', () => {
       });
       afterAll(()=>{
         // @ts-ignore
+        
+        // This mockRestore() on spy ref, is what removes any mock implementations appended to spy, once we are done, in afterAll
         spyOn_mySpiedModule_funcXYZ.mockRestore();
       });
       it ('should use modified mock implementation returning value1 on some specific func of spied module', async () => {
