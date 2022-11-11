@@ -71,5 +71,7 @@ const sub_reducer_for_insert = (state, action) => {
 ```
 ---
 #### To trigger a redux state change:
+```
 dispatch(myActions.setAccountInfo({<<payload>>}))
+```
 ----
