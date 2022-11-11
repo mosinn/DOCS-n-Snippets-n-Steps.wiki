@@ -93,14 +93,15 @@ describe('testing needing SPY implementation', () => {
       }));
 });
 ```
-#### Spy reference in beforeAll and its typescript type
+----
+### Spy reference in beforeAll and its typescript type
 ```
 let mySpy: SpyInstance;
       beforeAll(() => {
         mySpy = jest.spyOn(mySpiedModule, 'namedExportName | default'); // Note 'default' is the word to be used for default export spy
       });
 ```
-
+----
 ### Parameterised Jest Test
 ```
 describe('my button handling test', () => {
@@ -115,4 +116,38 @@ describe('my button handling test', () => {
 
     });
 ```
+----
+### UI rendering AND interaction testing using React Testing library 
+```
+describe('MyCompoUnderTest', () => {
+  describe('ENTRY mode', () => {
+    beforeEach(() => {
+      inputProps = { ...inputProps, mode: 'ENTRY' };
+    });
 
+    it('renders all UI elements', () => {
+      render(<MyCompoUnderTest {...inputProps} />);
+      // Cross Button
+      expect(screen.getByRole('button', { name: 'Close Dialog' })).toBeInTheDocument();
+      // Dialog
+      expect(screen.getByRole('dialog', { name: 'Person Details' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Person Details' })).toBeInTheDocument();
+      // Input Fields
+      expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
+     // Buttons
+      expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
+      // Note Text
+      expect(screen.getByText('ipsum dorem')).toBeInTheDocument();
+
+      // User typing
+      let fieldRef = screen.getByRole('textbox', { name: 'Person Details' });
+      userEvent.clear(fieldRef);
+      userEvent.type(fieldRef, 'new xyz name');
+      expect(fieldRef.getAttribute('value')).toEqual('new xyz name');
+    });
+});
+// Note: 
+//    name - 'Close Dialog'  comes from Actual UI dsisplayed label, seen using screen.debug(undefined, Infinity);
+//    role name- button: is advised by delibrately trying to  do screen.get... then letting the error message of failure ProcessingInstruction. 
+//                This lists ALL available elements and ignores noise.
+```
