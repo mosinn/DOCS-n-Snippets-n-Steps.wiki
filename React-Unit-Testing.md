@@ -93,6 +93,13 @@ describe('testing needing SPY implementation', () => {
       }));
 });
 ```
+#### Spy reference in beforeAll and its typescript type
+```
+let mySpy: SpyInstance;
+      beforeAll(() => {
+        mySpy = jest.spyOn(mySpiedModule, 'namedExportName | default'); // Note 'default' is the word to be used for default export spy
+      });
+```
 
 
 
