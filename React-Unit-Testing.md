@@ -101,5 +101,18 @@ let mySpy: SpyInstance;
       });
 ```
 
+### Parameterised Jest Test
+```
+describe('my button handling test', () => {
+  it.each
+    `
+        arg1Name  | arg1Name        | expected | scenarioDescToAppearAsTestTitleDuringTheRun
+        ${false}  | ${{a: 'abc'}}   | ${11}    | ${'should test blah blah 1'}
+        ${true}   | ${{a: 'def'}}   | ${11}    | ${'should test blah blah 2'}
+    `
+  ('my button handling test report title when "${scenarioDescToAppearAsTestTitleDuringTheRun}" , arg1Name is "{$arg1Name}" ', ({arg1Name , arg2Name , expected}) : void => {
+    // Test Body
 
+    });
+```
 
