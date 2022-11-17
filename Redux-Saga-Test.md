@@ -19,7 +19,7 @@ export function* fetchAccountsWorker(action: ActionType<typeof xyzActions.fetchA
   	next with args does two things
   		sets fake but IMPORTANT input for upcoming effect
   		advances saga
-#### Take Saga test with a pinch of salt and not too seriously. These pass most of time if under test code is changed. Just debug mnake sure all lines are covered and dust it away !!!
+#### Take Saga test with a pinch of salt and not too seriously. These pass most of time if under test code is changed. Just debug make sure all lines are covered and dust it away !!!
 
  ```
     it('logs to console if failed to fetch account info', () => {
