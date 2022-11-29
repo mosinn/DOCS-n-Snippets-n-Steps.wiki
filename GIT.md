@@ -151,3 +151,14 @@ git config --global user.email sam@example.com
 `git push -d <remote_name> <branchname>`
 ### LOCAL second
 `git branch -d <branchname>`
+
+## Local Shelf using Git, and finally Squash
+* Create 'squash' branch from develop - feature/OCPS-0001-MyFeature1-Squash
+* Create 'eventual feature' branch from develop - feature/OCPS-0001-MyFeature1-Eventual
+* Locally keep working and committing freely in feature/OCPS-0001-MyFeature1-Squash
+* Finally when done:
+*     git checkout feature/OCPS-0001-MyFeature1-Eventual
+*     git merge --squash feature/OCPS-0001-MyFeature1-Squash
+*     commit with -m and push as usual
+*     delete the feature/OCPS-0001-MyFeature1-Squash branch
+*     Raise PR from feature/OCPS-0001-MyFeature1-Eventual to develop
