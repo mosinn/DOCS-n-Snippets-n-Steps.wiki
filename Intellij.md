@@ -1,3 +1,6 @@
+# Code Inspection for Code Views for Self/Others, easy way out of an actually committed feature/branch?
+![image](https://user-images.githubusercontent.com/31125085/205056255-a6dd46dd-2c28-48f0-9729-a8d6023688b8.png)
+
 * set keymap to classic or eclipse.
 * set dark theme.
 * install presentation assistant, spring assistant, ace jump.
