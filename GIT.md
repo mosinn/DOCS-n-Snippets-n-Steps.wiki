@@ -1,6 +1,25 @@
+## Current Branch Name
+`git branch --show-current`
+
+## Get FILE-NAMES changed LIST , between feature AND develop
+```
+// File Names List DEVELOP vs CURRENT - WITH Line STATS
+git diff --stat --color develop..feature\new
+
+// File Names List - CURRENT vs DEVELOP
+git diff --name-status develop
+
+// File Names List - anyBranch1 vs anyBranch2Current
+git diff --name-status anyBranch1..anyBranch2Current
+
+NOTE: If list of diffs is large, terminal buffers output and stops on blinknig : => Press  SPACE to paginate and at 'END', DONT press ESC..Just press 'Q'
+```
+
 ## Git config your username and email
+```
 git config --global user.name "Sam Smith"
 git config --global user.email sam@example.com
+```
 
 ## Clone a remote repo
 `git clone <username@host:/path/to/repository>`
