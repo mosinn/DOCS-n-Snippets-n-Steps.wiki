@@ -1,3 +1,24 @@
+### Saga Test Assertion Failure DEBUG when PARAMETERIZED Test and no useful info printed in log ?
+```
+ Use the logging as there is NO OTHER WAY if there is no DIFF in Failed Test Case :)
+Expected
+--------
+{
+  '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'CALL',
+  payload: {
+    context: null,
+    fn: [Function: submitPeriodicPayment],
+    args: [
+      'http://localhost',
+      'token',
+```
+Eg:
+
+Test Case and Code Logs: 
+![image](https://user-images.githubusercontent.com/31125085/205250285-274600bb-59a2-44a4-857c-9b1630c992af.png)
+
 ### Saga to be tested:
 ```
 export const productSelector = (state: Store) => state.xyz.formData.data.product;
