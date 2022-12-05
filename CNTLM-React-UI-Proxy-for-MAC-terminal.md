@@ -47,3 +47,10 @@ OR
 
 brew services start cntlm
 ```
+# Test in terminal
+```
+Open NEW terminal for changes to take effect e.g. if PWD was expired and config is updated
+
+curl http://www.google.com
+
+```
