@@ -1,4 +1,4 @@
-# Install in mac - To work across issue where terminal is unable to execute `yarm install` due to proxy issue
+# Install in mac - To work across issue where terminal is unable to execute `yarn install` due to proxy issue
 ```
 brew install cntlm
 ```
