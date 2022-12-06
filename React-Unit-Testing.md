@@ -151,3 +151,21 @@ describe('MyCompoUnderTest', () => {
 //    role name- button: is advised by delibrately trying to  do screen.get... then letting the error message of failure ProcessingInstruction. 
 //                This lists ALL available elements and ignores noise.
 ```
+
+# Mock @inmo module from node-modules, which is scoped package due to presence of @
+```
+... after import statements inside the test case file
+
+const mockPropsCaptorer_XXXMYCOMPONENTXXX = jest.fn();
+// @ts-ignore
+jest.mock('@inmo/autocomxxx', () => {
+  return {
+    __esModule: true,
+    // @ts-ignore
+    AsyncAutoCompxxxField: (props) => {
+      mockPropsCaptorer_XXXMYCOMPONENTXXX(props);
+      return (<div>--html--XXXMYCOMPONENTXXX</div>)
+    }
+  }
+});
+```
