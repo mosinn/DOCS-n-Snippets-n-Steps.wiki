@@ -156,16 +156,25 @@ describe('MyCompoUnderTest', () => {
 ```
 ... after import statements inside the test case file
 
-const mockPropsCaptorer_XXXMYCOMPONENTXXX = jest.fn();
+const mockPropsCaptorer_AsyncAutoCompxxxField = jest.fn();
+const mockPropsCaptorer_StyledAutoCompxxxField = jest.fn();
+.... others if needed (see actual mock body)
+
 // @ts-ignore
-jest.mock('@inmo/autocomxxx', () => {
+jest.mock('@inmo/autocompxxx', () => {
   return {
     __esModule: true,
     // @ts-ignore
     AsyncAutoCompxxxField: (props) => {
-      mockPropsCaptorer_XXXMYCOMPONENTXXX(props);
-      return (<div>--html--XXXMYCOMPONENTXXX</div>)
+      mockPropsCaptorer_AsyncAutoCompxxxField(props);
+      return (<div>--html--AsyncAutoCompxxxField</div>)
+    },
+    // @ts-ignore
+    StyledAutoCompxxxField: (props) => {
+      mockPropsCaptorer_StyledAutoCompxxxField(props);
+      return (<div>--html--StyledAutoCompxxxField</div>)
     }
+, ...all [ONLY if used in class under test] or nothing from the package
   }
 });
 ```
