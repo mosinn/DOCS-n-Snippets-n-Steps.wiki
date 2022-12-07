@@ -244,5 +244,40 @@ const mockXxxAsyncAutocompleteNoResults = jest.fn();
 ![image](https://user-images.githubusercontent.com/31125085/206063845-8d808ccd-b560-4005-b4be-eedad6974531.png)
 ----
 
+### Assertions and Test for above
+```
+      it('XXXwhen address book xxx is selected while opening the dialog', () => {
+        render(<XxxDetailsDialog {
+                                           ...{
+                                             ...inputProps,
+                                             actionHandlers: {
+                                               ...inputProps.actionHandlers,
+                                               selectedXxxMetaLineItem: xxxGridDataWhenPreSelectedFixture
+                                             }
+                                           }
+                                         } />);
+        screen.debug(undefined, Infinity);
+        expect(screen.getByText('--html--AsyncAutoCompleteField')).toBeInTheDocument();
+        expect(mockPropsCaptorer_AsyncAutoCompleteField_Props.id).toEqual('xxxOption');
+        expect(mockPropsCaptorer_AsyncAutoCompleteField_Props.optionRenderer).toEqual(XxxOptionRenderer);
 
+        // Mock func based assertions - moved to here
+        mockPropsCaptorer_AsyncAutoCompleteField_Props.onChange('id', {key: 'val'});
+        expect(mockOnXxxAsyncAutocompleteChange).toHaveBeenCalled();
+        //expect(mockOnXxxAsyncAutocompleteChange).toHaveBeenLastCalledWith('id', {}, mockOnXxxAsyncAutocompleteSetLoaclState);
+        // Below wont work as setLocalState is func I cannot equate, so in mockImpl of mockOnXxxAsyncAutocompleteChange,  receive
+        // all 3 args ie id:string, value:any, setLocalState:()=>void, then just in body call the 3rd arg
+        // No need to try and assert 1st mock is called with args..just assert 1st mock is just called
+        // Then, because of additional mock impl body, assert 2nd mock is also called
+        //expect(mockOnXxxAsyncAutocompleteChange).toHaveBeenLastCalledWith('id', {key: 'val'}, <<<setLocalState????>>);
+        expect(mockOnXxxAsyncAutocompleteChange).toHaveBeenLastCalledWith('id', {key: 'val'}, expect.anything());
+        expect(mockOnXxxAsyncAutocompleteChange).toHaveBeenCalled();
 
+        mockPropsCaptorer_AsyncAutoCompleteField_Props.noResultsText();
+        expect(mockXxxAsyncAutocompleteNoResults).toHaveBeenCalled();
+      });
+
+```
+![image](https://user-images.githubusercontent.com/31125085/206064307-3fc57eed-0a85-4a6c-8d55-f6b776332a40.png)
+
+---
