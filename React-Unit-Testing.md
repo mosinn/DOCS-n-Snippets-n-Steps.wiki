@@ -178,3 +178,71 @@ jest.mock('@inmo/autocompxxx', () => {
   }
 });
 ```
+
+# Mocking Scoped Module, which needs to be mocked IFF, it does not allow proper rendering or interaction in screen.debug > DOM output
+
+Eg. challenge is :
+![image](https://user-images.githubusercontent.com/31125085/206060596-957c9590-caae-4e2a-a48a-9a3c46472448.png)
+
+Inject pulled out functions as props using action  handler:
+
+![image](https://user-images.githubusercontent.com/31125085/206061161-d2d119ad-eba3-4fc6-821a-0892f851c23c.png)
+
+Prop Type:
+
+![image](https://user-images.githubusercontent.com/31125085/206061313-45a2aaaf-1b5b-498c-8fda-cab1245cd4d8.png)
+
+Action Handler:
+
+![image](https://user-images.githubusercontent.com/31125085/206061926-c4258896-060b-415d-bcda-48192f4e2ac8.png)
+
+
+# Test code for above:
+
+```
+import {XxxOptionRenderer} from "./XxxOptionRenderer";
+
+// This "props-captorer" COMPONENT FIELD represents mock " Component" which actually receives "props"
+// Useful to call  expect().toHaveBeenCalledWith(..args)
+const mockPropsCaptorer_AsyncAutoCompleteField = jest.fn();
+
+// This "props-captorer" ONLY stores received "props"
+// Useful for testing "Function" props, by  allowing to actually call the function, then assert the mock ..toHaveBeenCalled() is true.
+// No arg checking is needed here else may land in again func arg issue if passed from within
+// @ts-ignore
+let mockPropsCaptorer_AsyncAutoCompleteField_Props: { 
+  // NOTE: IDE Generates this using "infer" option near  RedBulb :)
+    [x: string]: any; id: any; hideLabel: any; labelPosition: any; label: any; mandatory: any; mode: any; showDropdownArrow: any;
+    loadOptions: any; multi: any; clearable: any; cache: any; optionRenderer: any; defaultOptions: any; value: any; placeholder: any; loadingPlaceholder: any; noResultsText: any;
+};
+
+
+// We mock the module here and provide above "props-captorer"
+// @ts-ignore
+jest.mock('@xxx/autocomplete', () => {
+  return {
+    __esModule: true,
+    // @ts-ignore
+    AsyncAutoCompleteField: (props) => {
+      mockPropsCaptorer_AsyncAutoCompleteField_Props = props;
+      mockPropsCaptorer_AsyncAutoCompleteField(props);
+      return (<div>--html--AsyncAutoCompleteField</div>)
+    },
+    // @ts-ignore
+    XXXAutoCompleteField: .... // others from same module, if used in class under test
+  }
+});
+// Mocks for actionHandler injected functions, to be set while rendering component during it() test
+const mockXxxAsyncAutoCompleteLoadOptions = jest.fn();
+const mockOnXxxAsyncAutocompleteChange = jest.fn().mockImplementation( (id: string, value: any, setLocalState: ()=> void) => {
+  setLocalState();
+});
+const mockOnXxxAsyncAutocompleteSetLoaclState = jest.fn();
+const mockXxxAsyncAutocompleteNoResults = jest.fn();
+
+```
+![image](https://user-images.githubusercontent.com/31125085/206063845-8d808ccd-b560-4005-b4be-eedad6974531.png)
+----
+
+
+
