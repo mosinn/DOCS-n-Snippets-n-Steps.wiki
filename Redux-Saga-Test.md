@@ -1,3 +1,7 @@
+### Tip: 
+#### Each line of saga is entire method on its own, of which, the each next() of test case, executes ONE line of actual saga at a time.
+So putting break point in each line of actual saga and actual test's next(), keeps break point jumping between test and saga, very useful, indeed for checking each line return is as per previous next(arg)
+
 ### Saga Test Assertion Failure DEBUG when PARAMETERIZED Test and no useful info printed in log ?
 ```
  Use the logging as there is NO OTHER WAY if there is no DIFF in Failed Test Case :)
