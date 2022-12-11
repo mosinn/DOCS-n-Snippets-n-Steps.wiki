@@ -1,3 +1,11 @@
+### React setLocalState() for localState's TypeScript type is 
+```
+const onXXXFieldChange = (
+    val: string | number | boolean | LabelAndValue,
+    setLocalState: React.Dispatch<React.SetStateAction<MyXXXType | undefined>>
+  ) => {
+```
+
 ### Suppose I have to allow REDUX to maintain app state, which basically holds "Todos":
 #### I want to PREPEND_TODO, APPEND_TODO or INSERT todos. ie 3 things
 ```
