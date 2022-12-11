@@ -6,6 +6,11 @@ const onXXXFieldChange = (
   ) => {
 ```
 
+### Any functional component that returns JSX, the return type is 
+```
+React.ReactElement
+```
+
 ### Suppose I have to allow REDUX to maintain app state, which basically holds "Todos":
 #### I want to PREPEND_TODO, APPEND_TODO or INSERT todos. ie 3 things
 ```
