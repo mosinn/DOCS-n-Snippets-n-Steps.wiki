@@ -111,7 +111,7 @@ describe('my button handling test', () => {
         ${false}  | ${{a: 'abc'}}   | ${11}    | ${'should test blah blah 1'}
         ${true}   | ${{a: 'def'}}   | ${11}    | ${'should test blah blah 2'}
     `
-  ('my button handling test report title when "${scenarioDescToAppearAsTestTitleDuringTheRun}" , arg1Name is "{$arg1Name}" ', ({arg1Name , arg2Name , expected}) : void => {
+  ('my button handling test report title when "$scenarioDescToAppearAsTestTitleDuringTheRun" , arg1Name is "{$arg1Name}" ', ({arg1Name , arg2Name , expected}) : void => {
     // Test Body
 
     });
