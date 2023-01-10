@@ -1,3 +1,4 @@
+* [Code Inspection for Code Views for Self/Others, easy way out of an actually committed feature/branch?](https://github.com/mosinn/DOCS-n-Snippets-n-Steps/wiki/Intellij#code-inspection-for-code-views-for-selfothers-easy-way-out-of-an-actually-committed-featurebranch)
 * Check Keywords missing eg private static final
 * Check Naming of members (methods/variables)
 * Check Args needed should be as specific as possible
