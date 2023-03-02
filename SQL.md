@@ -1,6 +1,6 @@
 ## SQL Developer local VARIABLES for bind variable replacement
 ```
-define value1 = 'sysdate'
+define value1 = 'sysdate';
 SELECT &&value1 from dual;
 ```
 
