@@ -1,3 +1,9 @@
+## SQL Developer local VARIABLES for bind variable replacement
+```
+define value1 = 'sysdate'
+SELECT &&value1 from dual;
+```
+
 ##  Session change
 `ALTER SESSION SET CURRENT_SCHEMA = abcUserNoQuotes`
 
