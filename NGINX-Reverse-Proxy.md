@@ -15,6 +15,14 @@
 * > /usr/local/Cellar/nginx/
 * Foreground mode, with custom conf file location, provided the `mime.types` file is also kept parallel to custom conf file:
 * > `nginx -g 'daemon off;' -c /Users/<<username>>/u/nginx/nginx.conf`
+* If original request passes via an API gateway which injects or renames some header, we can use the `proxy_set_header` e.g.
+ ```
+   location / 
+   { ... 
+     proxy_set_header x-ibm-client-id xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxx; 
+     ...
+   }
+ ```
 
 
 
