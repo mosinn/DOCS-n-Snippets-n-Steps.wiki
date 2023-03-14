@@ -13,7 +13,7 @@
 * > /usr/local/opt/nginx
 
 * > /usr/local/Cellar/nginx/
-* Foreground mode, with custom conf file location, provided the mimi.types file is also kept parallel to custom conf file:
+* Foreground mode, with custom conf file location, provided the `mime.types` file is also kept parallel to custom conf file:
 * > `nginx -g 'daemon off;' -c /Users/<<username>>/u/nginx/nginx.conf`
 
 
