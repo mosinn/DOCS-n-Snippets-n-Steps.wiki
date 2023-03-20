@@ -44,6 +44,11 @@ events {
 
 
 http {
+    
+    # Custom Log location
+    access_log  /Users/<<user>>/u/nginx/logs/host.access.log;
+    error_log  /Users/<<user>>/u/nginx/logs/error.log debug;
+
     include       mime.types;
     default_type  application/octet-stream;
 
@@ -67,8 +72,8 @@ http {
 
         #charset koi8-r;
 
-        access_log  logs/host.access.log;
-        error_log  logs/error.log debug;
+        #access_log  logs/host.access.log;
+        #error_log  logs/error.log debug;
 
         ignore_invalid_headers on;
 
