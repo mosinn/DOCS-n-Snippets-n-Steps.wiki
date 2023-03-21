@@ -23,143 +23,193 @@
      ...
    }
  ```
-* Sample conf file with `monitored localhost PORT 6080` which Spring app uses and `proxy LOCATION to which NGINX delegates`:
+* Sample NGINX conf file with `multiple monitored localhost PORTS` which Spring app uses and `proxy LOCATION to which NGINX delegates`:
 ```
 
-#user  nobody;
 worker_processes  1;
+## MIH
 #daemon off;
-
-
-#error_log  logs/error.log debug;
-#error_log  logs/error.log  notice;
-#error_log  logs/error.log  info;
-
-#pid        logs/nginx.pid;
-
-
 events {
     worker_connections  1024;
 }
-
-
 http {
-    
-    # Custom Log location
-    access_log  /Users/<<user>>/u/nginx/logs/host.access.log;
-    error_log  /Users/<<user>>/u/nginx/logs/error.log debug;
-
     include       mime.types;
     default_type  application/octet-stream;
-
-    #log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
-    #                  '$status $body_bytes_sent "$http_referer" '
-    #                  '"$http_user_agent" "$http_x_forwarded_for"';
-
-    #access_log  logs/access.log debug;
-
     sendfile        on;
-    #tcp_nopush     on;
-
-    #keepalive_timeout  0;
     keepalive_timeout  65;
+    
+    ## MIH
+    access_log  /Users/<<USER ID>>/u/nginx/logs/host.access.log;
+    error_log  /Users/<<USER ID>>/u/nginx/logs/error.log debug;
 
-    #gzip  on;
 
     server {
-        listen       6080;
-        #server_name  localhost;
-
-        #charset koi8-r;
-
-        #access_log  logs/host.access.log;
-        #error_log  logs/error.log debug;
+        ## MIH
+        listen       6081;
 
         ignore_invalid_headers on;
-
         location / {
-            # Below works with location <</>> AND non-mesh POSTMAN: <<http://localhost:6081/who/rdm-services/account/de-users?acctNumber=837436914&acctSysCode=CMM&bsbCode=012003&deType=Credits>>
-            proxy_pass https://apisit.corp.dev.<<ORG>>;
-            #proxy_pass https://irdc.sit.api-mesh.dev.<<ORG>>;
+            ## MIH
+            proxy_pass https://<<HOST1>>;
             # Below causes weird 404;
             #proxy_set_header Host $host;
             #proxy_set_header X-Real-IP $remote_addr;
+
+            # MIH  proxy_set_header HEADER_NAME_XXX HEADER_VALUE_XXX;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header x-ibm-client-id ae07e943-3751-4a0b-876f-517f7ff0093a;
+            proxy_set_header x-ibm-client-id <<CLIENT ID>>;
             #proxy_ssl_verify off;
         }
 
-        #error_page  404              /404.html;
 
-        # redirect server error pages to the static page /50x.html
-        #
         error_page   500 502 503 504  /50x.html;
         location = /50x.html {
             root   html;
         }
 
-        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
-        #
-        #location ~ \.php$ {
-        #    proxy_pass   http://127.0.0.1;
-        #}
+    }
 
-        # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
-        #
-        #location ~ \.php$ {
-        #    root           html;
-        #    fastcgi_pass   127.0.0.1:9000;
-        #    fastcgi_index  index.php;
-        #    fastcgi_param  SCRIPT_FILENAME  /scripts$fastcgi_script_name;
-        #    include        fastcgi_params;
-        #}
+    server {
+        ## MIH
+        listen       3091;
 
-        # deny access to .htaccess files, if Apache's document root
-        # concurs with nginx's one
-        #
-        #location ~ /\.ht {
-        #    deny  all;
-        #}
+        ignore_invalid_headers on;
+        location / {
+            ## MIH
+            proxy_pass https://<<HOST2 WITH FULL URL REWRITE To BLANK OUT BROWSER VISIBLE PATH AND RE-INSERT DIFFERENT HERE /pref...>>/preferences/...channel-preferences;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header x-ibm-client-id <<CLIENT ID>>;
+            proxy_set_header SM_USERDN CN=<<USER ID>>;
+            proxy_set_header CAAS_AUTHLEVEL 40;
+            proxy_set_header SM_SERVERSESSIONID <<SESSION ID>>;
+            #proxy_ssl_verify off;
+        }
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
     }
 
 
-    # another virtual host using mix of IP-, name-, and port-based configuration
-    #
-    #server {
-    #    listen       8000;
-    #    listen       somename:8080;
-    #    server_name  somename  alias  another.alias;
+    server {
+        ## MIH
+        listen       3092;
+        ignore_invalid_headers on;
 
-    #    location / {
-    #        root   html;
-    #        index  index.html index.htm;
-    #    }
-    #}
+        location / {
+            ## MIH
+            proxy_pass https://<<HOST3>>;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header x-ibm-client-id <<CLIENT ID>>;
+            proxy_set_header SM_USERDN CN=<<USER ID>>;
+            proxy_set_header CAAS_AUTHLEVEL 40;
+            proxy_set_header SM_SERVERSESSIONID <<SESSION ID>>;
+            #proxy_ssl_verify off;
+        }
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
 
+    }
 
-    # HTTPS server
-    #
-    #server {
-    #    listen       443 ssl;
-    #    server_name  localhost;
-
-    #    ssl_certificate      cert.pem;
-    #    ssl_certificate_key  cert.key;
-
-    #    ssl_session_cache    shared:SSL:1m;
-    #    ssl_session_timeout  5m;
-
-    #    ssl_ciphers  HIGH:!aNULL:!MD5;
-    #    ssl_prefer_server_ciphers  on;
-
-    #    location / {
-    #        root   html;
-    #        index  index.html index.htm;
-    #    }
-    #}
     include servers/*;
 }
 
+```
+
+* Sample React `config-overrides.js` (like ZUUL) doing URL pattern matching and redirecting to different PORTS
+```
+  devServer: function (configFunction) {
+    return function (proxy, allowedHost) {
+      const config = configFunction(proxy, allowedHost);
+      config.proxy = {
+        ...config.proxy,
+
+        // Preference service
+        '/_REPO_1_/preferences/_REPO_2_/_REPO_2_-ui': {
+          target: 'http://localhost:3081', // Local Eclipse >> Local NGINX
+          secure: false,
+          logLevel: 'debug',
+          changeOrigin: true,
+          // FULL pathRewrite and REMOVE, so ADD correct one in NGINX
+          pathRewrite: { '^/_REPO_1_/preferences/_REPO_2_/_REPO_2_-ui': '' }
+        },
+
+        // Token service
+          // For full control VIA NGINX, of UI fired URL, copy below from UI browser Network from ...host>> [THIS] <<? url params
+          // E.g. http://localhost:3000/_REPO_1_/oauth2/tokens?grant_type=authorization_code&client_id=_REPO_2_&redirect_uri=http://_REPO_2_/callback&state=_REPO_2_
+          '/_REPO_1_/oauth2/tokens': {
+          target: 'http://localhost:3082', // Local Eclipse >> Local NGINX
+          // target: 'https://_REPO_1_zuul-_REPO_3_-e2e4.apps.cpaas.service.test', // E2E4
+          secure: false,
+          logLevel: 'debug',
+          changeOrigin: true,
+          // Same as MATCHER above, but with ^
+          // PARTIAL pathRewrite and REMOVE
+          pathRewrite: { '^/_REPO_1_': '' }
+        },
+
+        // BFF
+        '/_REPO_2_-api/_REPO_2_-bff': {
+          target: 'http://localhost:8280/', // Local Spring
+          secure: false,
+          logLevel: 'debug',
+          changeOrigin: true,
+          logLevel: 'debug',
+          pathRewrite: { '^/_REPO_2_-api/_REPO_2_-bff': '' }
+        },
+
+          // WFLOW
+          '/_REPO_2_-api/_REPO_2_-workflow': {
+              target: 'http://localhost:8281/', // Local Spring
+              secure: false,
+              logLevel: 'debug',
+              changeOrigin: true,
+              logLevel: 'debug',
+              pathRewrite: { '^/_REPO_2_-api/_REPO_2_-workflow': '' }
+          },
+
+          // CRUD
+          '/_REPO_2_-api/_REPO_2B_-crud': {
+              target: 'http://localhost:8282/', // Local Spring
+              secure: false,
+              logLevel: 'debug',
+              changeOrigin: true,
+              pathRewrite: { '^/_REPO_2_-api/_REPO_2B_-crud': '' }
+          },
+
+          // BENE
+          '/_REPO_2_-api/_REPO_4_/': {
+              target: 'http://localhost:8283/', // Local Spring
+              secure: false,
+              logLevel: 'debug',
+              changeOrigin: true,
+              pathRewrite: { '^/_REPO_2_-api/_REPO_4_/': '' }
+          },
+
+          // TMPL
+          '/_REPO_2_-api/_REPO_5_/': {
+              target: 'http://localhost:8284/', // Local Spring
+              secure: false,
+              logLevel: 'debug',
+              changeOrigin: true,
+              pathRewrite: { '^/_REPO_2_-api/_REPO_5_': '' }
+          },
+
+          // SCHED
+          '/_REPO_2_-api/_REPO_2_-_REPO_6_': {
+              target: 'http://localhost:8285/', // Local Spring
+              secure: false,
+              logLevel: 'debug',
+              changeOrigin: true,
+              pathRewrite: { '^/_REPO_2_-api/_REPO_2_-_REPO_6_': '' }
+          }
+      };
+      return config;
+    };
+  },
 ```
 
 
