@@ -2,6 +2,14 @@
 #### Each line of saga is entire method on its own, of which, the each next() of test case, executes ONE line of actual saga at a time.
 So putting break point in each line of actual saga and actual test's next(), keeps break point jumping between test and saga, very useful, indeed for checking each line return is as per previous next(arg)
 
+### Saga ASSERTION failure LOG is shallow. How to expand it to observe n-level nested differences in EFFECT arguments ?
+```
+// Add to the top of TEST file
+import util from 'util'
+util.inspect.defaultOptions.depth = null
+...
+```
+
 ### Saga Test Assertion Failure DEBUG when PARAMETERIZED Test and no useful info printed in log ?
 ```
  Use the logging as there is NO OTHER WAY if there is no DIFF in Failed Test Case :)
