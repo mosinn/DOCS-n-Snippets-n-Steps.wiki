@@ -7,7 +7,6 @@ So putting break point in each line of actual saga and actual test's next(), kee
 // Add to the top of TEST file
 import util from 'util'
 util.inspect.defaultOptions.depth = null
-...
 ```
 
 ### Saga Test Assertion Failure DEBUG when PARAMETERIZED Test and no useful info printed in log ?
