@@ -1,0 +1,2 @@
+# Find JIRA issues once assigned to me or created by me, using SEARCH
+`(assignee = currentUser() OR assignee was currentUser() OR reporter = currentUser() OR reporter was currentUser()) ORDER BY "Updated" DESC`
